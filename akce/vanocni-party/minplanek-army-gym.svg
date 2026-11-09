@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1540 1380" width="1540" height="1380">
+<rect width="1540" height="1380" fill="#303B29"/>
+<rect x="0" y="0" width="1540" height="14" fill="#F5AD17"/>
+<text x="40" y="62" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="34" font-weight="bold" fill="#F5AD17" letter-spacing="3">ARMY GYM – PŮDORYS (POHLED ZVRCHU)</text>
+<text x="40" y="92" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="17" fill="#989E8E" letter-spacing="1">překresleno z ručního náčrtu, bez měřítka</text>
+<g transform="translate(40,100)">
+<path d="M130,55 L1420,55 L1420,185 L130,185 Z" fill="#000000" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<text x="140" y="81" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">VENKU</text>
+<path d="M588,1125 L588,665 L130,665 L130,550 L553,550 L553,460 L605,460 L605,185 L1420,185 L1420,322 L1308,322 L1308,645 L680,645" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M130,185 L255,185 L255,355 L495,355 L495,550 L130,550 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M255,185 L605,185 L605,268 L255,268 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M255,268 L362,268 L362,355 L255,355 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M362,268 L605,268 L605,355 L362,355 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M495,355 L605,355 L605,460 L553,460 L553,550 L495,550 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<text x="140" y="207" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">ŠATNA MUŽI</text>
+<text x="265" y="207" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">SOLÁRIUM</text>
+<text x="265" y="288" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="12" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">SOLÁRIUM</text>
+<text x="372" y="290" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">MÍSTNOST</text>
+<text x="505" y="377" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">SKLAD</text>
+<path d="M360,665 L490,665 L490,775 L360,775 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M490,665 L588,665 L588,775 L490,775 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M360,775 L588,775 L588,985 L475,985 L475,1125 L360,1125 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M475,985 L588,985 L588,1125 L475,1125 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<text x="370" y="686" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">PROTAHOVÁNÍ</text>
+<text x="500" y="685" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="12" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">KANCELÁŘ</text>
+<text x="370" y="797" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">NOHY</text>
+<text x="485" y="1006" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">RECEPCE</text>
+<path d="M680,645 L876,645 L876,780 L680,780 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M680,780 L876,780 L876,897 L680,897 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M680,897 L876,897 L876,985 L680,985 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M680,985 L876,985 L876,1075 L680,1075 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M680,1075 L876,1075 L876,1125 L680,1125 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<text x="690" y="667" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">ŠATNA ŽENY</text>
+<text x="690" y="801" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">PROTAHOVÁNÍ</text>
+<text x="690" y="919" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">WC MUŽI</text>
+<text x="690" y="1007" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">WC ŽENY</text>
+<text x="690" y="1096" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">SKLAD</text>
+<path d="M1163,645 L1308,645 L1308,788 L1163,788 Z" fill="none" stroke="#D9D6C7" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+<text x="1173" y="667" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="1">BOX</text>
+<text x="630" y="222" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="22" font-weight="bold" fill="#D9D6C7" text-anchor="start" letter-spacing="2">HLAVNÍ PROSTOR</text>
+<path d="M720,245 L1068,245 L1068,273 L720,273 Z" fill="none" stroke="#D9D6C7" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M670,425 L1178,425 L1178,455 L670,455 Z" fill="none" stroke="#D9D6C7" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M598,1125 L670,1125" fill="none" stroke="#F5AD17" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M634,1142 L650,1170 L641,1170 L641,1196 L627,1196 L627,1170 L618,1170 Z" fill="#F5AD17"/>
+<text x="634" y="1232" font-family="'USAAF Serial','Liberation Sans Narrow','Arial Narrow','Liberation Sans',Arial,sans-serif" font-size="24" font-weight="bold" fill="#F5AD17" text-anchor="middle" letter-spacing="2">VCHOD</text>
+</g>
+</svg>

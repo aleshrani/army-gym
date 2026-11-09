@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Army Gym | Léto 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Oswald:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000000;
+      --army-green: #303829;
+      --gold: #f5ad17;
+      --white: #ffffff;
+      --gray: #a0a0a0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: #000000;
+      color: #FFFFFF;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    section, main {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    h1, h2, h3, .marquee__track, .badge {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.9;
+    }
+
+    .dynamic-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background-color: #050605;
+      overflow: hidden;
+    }
+
+    .dynamic-bg::after {
+      content: '';
+      position: absolute;
+      inset: -100%;
+      background-image:
+        linear-gradient(rgba(48, 56, 41, 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(48, 56, 41, 0.4) 1px, transparent 1px);
+      background-size: 60px 60px;
+      transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+      animation: gridMove 10s linear infinite;
+      mask-image: linear-gradient(to top, black 40%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, black 40%, transparent 100%);
+    }
+
+    .orb-1 {
+      position: absolute;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(245, 173, 23, 0.15), transparent 60%);
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: float1 20s ease-in-out infinite alternate;
+      top: -10%;
+      left: -10%;
+    }
+
+    .orb-2 {
+      position: absolute;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(48, 56, 41, 0.4), transparent 60%);
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: float2 25s ease-in-out infinite alternate-reverse;
+      bottom: -20%;
+      right: -10%;
+    }
+
+    @keyframes gridMove {
+      0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
+      100% { transform: perspective(500px) rotateX(60deg) translateY(60px) translateZ(-200px); }
+    }
+
+    @keyframes float1 {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(100px, 50px); }
+    }
+
+    @keyframes float2 {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-120px, -40px); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      width: 100%;
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(90deg, rgba(0,0,0,0.95) 0%, rgba(48, 56, 41, 0.4) 100%);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 10;
+      padding-left: 10%;
+      max-width: 920px;
+    }
+
+    .badge {
+      display: inline-flex;
+      background: var(--gold);
+      color: var(--black);
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0;
+      font-size: clamp(4.5rem, 10vw, 8rem);
+      text-shadow: 0 10px 30px rgba(0,0,0,1), 0 2px 4px rgba(0,0,0,0.5);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero p {
+      color: var(--gray);
+      max-width: 520px;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+    }
+
+    .cta, .close__btn {
+      font-family: 'Oswald', sans-serif !important;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: #F5AD17;
+      color: #000000;
+      padding: 1.2rem 2.5rem;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(245, 173, 23, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      gap: 10px;
+    }
+
+    .cta:hover, .close__btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(245, 173, 23, 0.45);
+    }
+
+    .marquee {
+      background: var(--gold);
+      color: var(--black);
+      height: 70px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .marquee__track {
+      display: flex;
+      min-width: 200%;
+      white-space: nowrap;
+      font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+      animation: marqueeMove 16s linear infinite;
+    }
+
+    .marquee__track span { padding-right: 2rem; }
+
+    @keyframes marqueeMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .system {
+      position: relative;
+      z-index: 10;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.86);
+      padding: 2rem 5% 6rem;
+      width: 100%;
+    }
+
+    .system::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(48, 56, 41, 0.8), transparent 40%);
+    }
+
+    .bento {
+      max-width: 1240px;
+      margin: 8rem auto;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(6, 1fr);
+      width: 100%;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(245, 173, 23, 0.05) 0%, rgba(48, 56, 41, 0.4) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 3rem;
+      overflow: hidden;
+      position: relative;
+      min-height: 260px;
+      transform-style: preserve-3d;
+      transition: all 0.1s cubic-bezier(0.1, 1, 0.1, 1);
+      will-change: transform;
+    }
+
+    .card--food { grid-column: 1 / span 4; min-height: 320px; }
+    .card--training { grid-column: 5 / span 2; min-height: 320px; }
+    .card--cardio { grid-column: 2 / span 4; min-height: 260px; }
+
+    .card:hover {
+      border-color: #F5AD17;
+      box-shadow: -4px 0 0 #F5AD17, 4px 0 0 rgba(245, 173, 23, 0.3);
+      transform: scale(1.02) skewX(-1deg);
+    }
+
+    .card h3 {
+      color: var(--gold);
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin-bottom: 1rem;
+      transform: translateZ(24px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .card p {
+      color: #d6d6d6;
+      line-height: 1.6;
+      max-width: 40ch;
+      transform: translateZ(25px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .wm {
+      position: absolute;
+      right: -28px;
+      bottom: -76px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 18rem;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.05);
+      transform: translateZ(-20px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .close {
+      background:
+        radial-gradient(circle at 50% 100%, rgba(245, 173, 23, 0.05) 0%, transparent 50%),
+        #090607;
+      animation: pulseGlow 8s infinite alternate;
+      padding: 8rem 5%;
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+      width: 100%;
+    }
+
+    @keyframes pulseGlow {
+      0% { background-position: 50% 100%, center; background-size: 110% 110%, auto; }
+      100% { background-position: 50% 96%, center; background-size: 140% 140%, auto; }
+    }
+
+    .close__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .close__left { position: sticky; top: 2rem; }
+    .close__left h2 { font-family: 'Oswald', sans-serif !important; font-weight: 700; font-size: clamp(3rem, 6vw, 5rem); text-transform: uppercase; line-height: 1.15; margin-bottom: 1.5rem; color: #FFFFFF; text-shadow: 0 10px 30px rgba(0,0,0,1), 0 4px 10px rgba(0,0,0,0.6); letter-spacing: 0; }
+    .close__left p { font-family: 'Manrope', sans-serif; font-size: 1.1rem; color: #A0A0A0; line-height: 1.6; margin-bottom: 2.5rem; max-width: 400px; }
+
+    .faq details { border-bottom: 0; }
+    .faq summary {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      transition: color 0.3s ease, padding-left 0.3s ease, border-bottom-color 0.3s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq summary::-webkit-details-marker { display: none; }
+
+    .faq summary::after {
+      content: '+';
+      color: #F5AD17;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.6rem;
+      transition: transform 0.3s ease;
+      line-height: 1;
+    }
+
+    .faq summary:hover {
+      color: #F5AD17;
+      padding-left: 10px;
+      border-bottom-color: rgba(245, 173, 23, 0.5);
+    }
+
+    .faq details[open] summary::after {
+      content: '−';
+      transform: translateY(-1px);
+    }
+
+    .faq .answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .35s ease;
+    }
+
+    .faq .answer > div { overflow: hidden; }
+    .faq details[open] .answer { grid-template-rows: 1fr; }
+
+    .faq p {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1rem;
+      color: #A0A0A0;
+      line-height: 1.6;
+      padding: 1rem 0 2rem 0;
+      transform: translateY(-6px);
+      opacity: 0;
+      transition: transform .35s ease, opacity .35s ease;
+    }
+
+    .faq details[open] p { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 980px) {
+      .bento { grid-template-columns: 1fr; }
+      .card--food, .card--training, .card--cardio { grid-column: auto; min-height: 260px; }
+      .close__grid { grid-template-columns: 1fr; }
+      .close__left { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dynamic-bg" aria-hidden="true">
+    <div class="orb-1"></div>
+    <div class="orb-2"></div>
+  </div>
+
+  <main class="page">
+    <section class="hero" id="hero">
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content">
+        <span class="badge">LÉTO 2026</span>
+        <h1>LÉTO ČEKÁ.<br />BUDEŠ PŘIPRAVEN?</h1>
+        <p>Konec odkládání. Konec strachu z plavek. 12 týdnů. Jasný plán. Žádné výmluvy.</p>
+        <button class="cta" type="button">JDU DO TOHO ➔</button>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Army Gym Scrolling Banner">
+      <div class="marquee__track" aria-hidden="true">
+        <span>LÉTO ČEKÁ // ARMY GYM // 12 TÝDNŮ // TVOJE FORMA //</span>
+        <span>LÉTO ČEKÁ // ARMY GYM // 12 TÝDNŮ // TVOJE FORMA //</span>
+        <span>LÉTO ČEKÁ // ARMY GYM // 12 TÝDNŮ // TVOJE FORMA //</span>
+        <span>LÉTO ČEKÁ // ARMY GYM // 12 TÝDNŮ // TVOJE FORMA //</span>
+      </div>
+    </section>
+
+    <section class="system" id="system">
+      <div class="bento">
+        <article class="card card--food">
+          <h3>JÍDLO</h3>
+          <p>Žádné hladovění a extrémy. Dostaneš jasnou šablonu, co a jak jíst.</p>
+          <span class="wm">01</span>
+        </article>
+        <article class="card card--training">
+          <h3>TRÉNINK</h3>
+          <p>Přesný plán krok za krokem. Shodíš kila, zpevníš tělo a zbavíš se bolesti zad.</p>
+          <span class="wm">02</span>
+        </article>
+        <article class="card card--cardio">
+          <h3>KARDIO</h3>
+          <p>Jasně dané dny pro pohyb a kondici. Zvládne to každý.</p>
+          <span class="wm">03</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="close">
+      <div class="close__grid">
+        <div class="close__left">
+          <h2>ROZHODNI SE TEĎ.</h2>
+          <p>Komunita, která tě nesoudí. Systém, který funguje.</p>
+          <button class="close__btn" type="button">PŘIHLÁSIT SE DO VÝZVY ➔</button>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>
+              Zvládnu to, když jsem v gymu nikdy nebyl?
+            </summary>
+            <div class="answer"><div><p>Absolutně ano. Výzva je pro všechny úrovně. Začínáme od základů.</p></div></div>
+          </details>
+          <details>
+            <summary>
+              Kolik času mi trénink týdně zabere?
+            </summary>
+            <div class="answer"><div><p>Nečekáme, že budeš ve fitku žít. Systém je stavěný na úderné tréninky, které ti zaberou zlomek týdne.</p></div></div>
+          </details>
+          <details>
+            <summary>
+              Musím držet extrémní dietu a vzdát se všeho?
+            </summary>
+            <div class="answer"><div><p>Ne. Naše šablona tě naučí, co jíst, abys dosáhl výsledků a přitom si zachoval zdravý rozum.</p></div></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const systemSection = document.getElementById('system');
+    const cards = document.querySelectorAll('.card');
+
+    systemSection.addEventListener('mousemove', (event) => {
+      const rect = systemSection.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      systemSection.style.setProperty('--mouse-x', `${x}px`);
+      systemSection.style.setProperty('--mouse-y', `${y}px`);
+    });
+
+    cards.forEach((card) => {
+      card.addEventListener('mousemove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateY = ((x - centerX) / centerX) * 10;
+        const rotateX = -((y - centerY) / centerY) * 10;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02) skewX(-1deg)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1) skewX(0deg)';
+      });
+    });
+  </script>
+</body>
+</html>

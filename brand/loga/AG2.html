@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>ARMY GYM - MISE 12.26 - PROTOKOL</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --okr: #F5AD17;
+  --green-main: #303829;
+  --green-sec: #575E52;
+  --gold: #B08C45;
+  --white: #ffffff;
+  --row-a: #e8ebe3;
+}
+
+@page { size: A4; margin: 0; }
+* { 
+  box-sizing: border-box; 
+  -webkit-print-color-adjust: exact !important; 
+  print-color-adjust: exact !important; 
+  color-adjust: exact !important;
+}
+
+body {
+  /* Přidán fallback pro jistotu */
+  font-family: 'Saira Stencil One', 'Impact', 'Arial Black', sans-serif;
+  margin: 0; padding: 0;
+  background: #f0ede6;
+  text-transform: uppercase;
+}
+
+/* Zbytek tvého CSS zůstává stejný... */
+
+.page {
+  width: 210mm; height: 297mm; padding: 7mm;
+  background: var(--white);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  page-break-after: always;
+}
+.page:last-child { page-break-after: avoid; }
+
+.border-wrap {
+  border: 5px solid var(--green-main);
+  height: 100%;
+  display: flex; flex-direction: column;
+  padding: 3.5mm; gap: 2mm;
+}
+
+header {
+  display: flex; flex-direction: column;
+  border-bottom: 4px solid var(--green-main);
+  padding-bottom: 2.5mm; gap: 2mm;
+}
+
+.header-top { display: flex; align-items: center; gap: 5mm; }
+.logo-img { width: 60px; height: 60px; object-fit: contain; flex-shrink: 0; }
+.brand-title { flex-shrink: 0; }
+.brand-title h1 { margin: 0; font-size: 36px; line-height: 0.85; color: var(--green-main); letter-spacing: -1px; }
+
+.sub-title {
+  font-size: 12px; background: var(--green-main); color: var(--okr);
+  padding: 1px 8px; display: inline-block; margin-top: 2px; letter-spacing: 1px;
+}
+.page-label {
+  font-size: 10px; background: var(--okr); color: var(--green-main);
+  padding: 1px 8px; display: inline-block; margin-top: 2px; letter-spacing: 1px; font-weight: bold;
+}
+
+.header-fields { flex: 1; display: flex; flex-direction: column; gap: 1.5mm; font-size: 8.5px; font-family: sans-serif; font-weight: 900; }
+.field-row { display: flex; gap: 4mm; align-items: flex-end; }
+.field-item { display: flex; align-items: flex-end; gap: 2mm; flex: 1; }
+.field-item.full { flex: 1 1 100%; }
+.field-label { white-space: nowrap; color: var(--green-main); font-size: 8px; }
+.field-line { flex: 1; border-bottom: 1.5px solid var(--green-main); min-width: 20px; height: 12px; }
+
+.measures-section {
+  background: var(--row-a); border: 1.5px solid var(--green-sec);
+  padding: 1.5mm 2mm; display: flex; flex-direction: column; gap: 1.5mm;
+}
+.measures-title { font-size: 8px; color: var(--green-main); border-bottom: 1px solid var(--green-sec); padding-bottom: 1mm; letter-spacing: 1px; }
+.measures-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  gap: 2mm; font-size: 7.5px; font-family: sans-serif; font-weight: 900;
+}
+.photo-check-row {
+  display: flex; align-items: center; gap: 3mm; font-size: 8px;
+  font-family: sans-serif; font-weight: 900; color: var(--green-main);
+  background: var(--okr); padding: 1mm 2mm; border: 1.5px solid var(--green-main);
+}
+.checkbox-sq { width: 13px; height: 13px; border: 2px solid var(--green-main); background: var(--white); flex-shrink: 0; display: inline-block; }
+
+.rank-bar {
+  display: flex; justify-content: space-between;
+  background: var(--green-main); color: var(--okr);
+  padding: 2px 8px; font-size: 7.5px; letter-spacing: 0.5px;
+}
+
+.table-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+table {
+  width: 100%; border-collapse: collapse; table-layout: fixed;
+  border: 2.5px solid var(--green-main); flex: 1;
+}
+th, td { border: 0.7px solid var(--green-sec); text-align: center; padding: 0; vertical-align: middle; }
+th { background: var(--green-main) !important; color: var(--okr) !important; font-size: 8px; height: 20px; letter-spacing: 0.5px; }
+
+/* WEEK CELL — horizontal number, readable */
+.week-cell {
+  background: var(--green-main) !important;
+  color: var(--okr) !important;
+  font-size: 15px;
+  font-weight: bold;
+  width: 28px;
+  padding: 2px;
+  line-height: 1;
+  border-right: 2px solid var(--gold) !important;
+}
+
+.act-cell {
+  text-align: left; padding-left: 4px;
+  font-size: 7.5px; font-family: sans-serif; font-weight: 900;
+  border-right: 2px solid var(--green-main) !important;
+  color: var(--green-main); white-space: nowrap; overflow: hidden;
+}
+
+/* FOOD */
+.row-snidane { background: #FFF8E8 !important; }
+.row-protein { background: #E8F0E0 !important; }
+.row-obed    { background: #E8EBF5 !important; }
+.row-vecere  { background: #F5E8E8 !important; }
+
+/* TRAINING */
+.row-trenak { background: #E8EBF5 !important; }
+.row-trenbk { background: #303829 !important; }
+.row-trenbk td { color: var(--okr) !important; }
+.row-trenbk .act-cell { color: var(--okr) !important; background: #303829 !important; }
+.row-trenbk .check { border-color: var(--okr) !important; }
+
+/* CARDIO */
+.row-chuze  { background: #EAF5E8 !important; }
+.row-kolo   { background: #E8F0F5 !important; }
+.row-custom { background: #F5F3ED !important; }
+
+/* Week separator */
+.week-sep td { border-bottom: 3px solid var(--green-main) !important; }
+
+.check-cell { padding: 1px !important; }
+.check { width: 15px; height: 15px; border: 1.5px solid var(--green-sec); margin: 1px auto; background: var(--white) !important; display: block; }
+
+/* REWARD */
+.reward-section { border: 2px solid var(--gold); padding: 2mm; margin-top: 2mm; }
+.reward-title { font-size: 10px; color: var(--gold); background: var(--green-main); display: inline-block; padding: 1px 8px; margin-bottom: 1.5mm; letter-spacing: 1px; }
+
+footer {
+  border-top: 3px solid var(--green-main); padding-top: 1.5mm;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-size: 8px; color: var(--green-sec); font-family: sans-serif;
+}
+.foot-brand { font-size: 20px; color: var(--green-main); line-height: 1; font-family: 'Saira Stencil One', sans-serif; }
+.month-field { display: flex; align-items: flex-end; gap: 2mm; font-size: 8px; font-family: sans-serif; font-weight: 900; color: var(--green-main); }
+.month-line { width: 40mm; border-bottom: 1.5px solid var(--green-main); height: 12px; }
+
+.no-print { position: fixed; bottom: 20px; right: 20px; padding: 12px 28px; background: var(--green-main); color: var(--okr); cursor: pointer; border: none; font-weight: bold; z-index: 100; font-family: sans-serif; font-size: 14px; letter-spacing: 1px; }
+.no-print:hover { background: var(--green-sec); }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .page { margin: 0; }
+  table { display: table !important; width: 100% !important; }
+  thead { display: table-header-group !important; }
+  tbody { display: table-row-group !important; }
+  tr { display: table-row !important; }
+  td, th { display: table-cell !important; }
+}
+@media screen {
+  body { padding: 20px; }
+  .page { margin: 0 auto 30px auto; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+<div class="border-wrap">
+  <header>
+    <div class="header-top">
+      <img src="11.png" class="logo-img" alt="ARMY GYM">
+      <div class="brand-title">
+        <h1>ARMY GYM</h1>
+        <div class="sub-title">MISE 12.26 — PROTOKOL VÝŽIVY</div>
+        <div class="page-label">STRÁNKA 1 / 3 — JÍDLO</div>
+      </div>
+      <div class="header-fields">
+        <div class="field-row">
+          <div class="field-item" style="flex:0 0 auto;"><span class="field-label">RECRUIT:</span><div class="field-line" style="min-width:70px;"></div></div>
+        </div>
+        <div class="field-row">
+          <div class="field-item full"><span class="field-label">CÍL:</span><div class="field-line"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="measures-section">
+      <div class="measures-title">&#9632; TĚLESNÉ MÍRY — ZÁPIS NA ZAČÁTKU KAŽDÉHO MĚSÍCE</div>
+      <div class="measures-grid">
+        <div class="field-item"><span class="field-label">VÁHA:</span><div class="field-line"></div><span class="field-label">KG</span></div>
+        <div class="field-item"><span class="field-label">RUCE:</span><div class="field-line"></div><span class="field-label">CM</span></div>
+        <div class="field-item"><span class="field-label">PRSA:</span><div class="field-line"></div><span class="field-label">CM</span></div>
+        <div class="field-item"><span class="field-label">BŘICHO:</span><div class="field-line"></div><span class="field-label">CM</span></div>
+        <div class="field-item"><span class="field-label">STEHNA:</span><div class="field-line"></div><span class="field-label">CM</span></div>
+        <div class="field-item"><span class="field-label">LÝTKA:</span><div class="field-line"></div><span class="field-label">CM</span></div>
+      </div>
+      <div class="photo-check-row">
+        <span class="checkbox-sq"></span>
+        <span>&#9650; POVINNÉ: UDĚLEJ FOTKU — PŘEDNÍ + BOČNÍ + ZADNÍ POHLED! KAŽDÝ MĚSÍC!</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="rank-bar">
+    <span>LVL 1: NOVÁČEK (T1–4)</span>
+    <span>LVL 2: OPERATIVEC (T5–8)</span>
+    <span>LVL 3: ELITA (T9–12)</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28px">TÝD</th>
+          <th style="width:56px">JÍDLO</th>
+          <th>PO</th><th>ÚT</th><th>ST</th><th>ČT</th><th>PÁ</th><th>SO</th><th>NE</th>
+        </tr>
+      </thead>
+      <tbody id="food-body"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div class="month-field"><span>MĚSÍC:</span><div class="month-line"></div></div>
+    <div class="foot-brand">ARMY GYM</div>
+    <div style="font-size:7px;">MISE 12.26 — JÍDLO</div>
+  </footer>
+</div>
+</div>
+
+<div class="page">
+<div class="border-wrap">
+  <header>
+    <div class="header-top">
+      <img src="11.png" class="logo-img" alt="ARMY GYM">
+      <div class="brand-title">
+        <h1>ARMY GYM</h1>
+        <div class="sub-title">MISE 12.26 — PROTOKOL TRÉNINKU</div>
+        <div class="page-label">STRÁNKA 2 / 3 — TRÉNINK</div>
+      </div>
+      <div class="header-fields">
+        <div class="field-row">
+          <div class="field-item" style="flex:0 0 auto;"><span class="field-label">RECRUIT:</span><div class="field-line" style="min-width:70px;"></div></div>
+          <div class="field-item"><span class="field-label">MĚSÍC:</span><div class="field-line"></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="rank-bar">
+    <span>TRÉNINK A = SVĚTLÝ &#9632;</span>
+    <span>TRÉNINK B = TMAVÝ &#9632;</span>
+    <span>&#9650; ODŠKRTNI PO KAŽDÉM TRÉNINKU</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28px">TÝD</th>
+          <th style="width:56px">TRÉNINK</th>
+          <th>PO</th><th>ÚT</th><th>ST</th><th>ČT</th><th>PÁ</th><th>SO</th><th>NE</th>
+        </tr>
+      </thead>
+      <tbody id="train-body"></tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:2mm; background:var(--row-a); border:1.5px solid var(--green-sec); padding:1.5mm 2mm; font-size:7.5px; font-family:sans-serif; font-weight:900; color:var(--green-main);">
+    <div style="border-bottom:1px solid var(--green-sec); padding-bottom:1mm; margin-bottom:1mm; font-size:8px; letter-spacing:1px;">POZNÁMKY K TRÉNINKU</div>
+    <div style="height:14mm; border-bottom:1px solid var(--green-sec);"></div>
+  </div>
+
+  <footer>
+    <div class="month-field"><span>MĚSÍC:</span><div class="month-line"></div></div>
+    <div class="foot-brand">ARMY GYM</div>
+    <div style="font-size:7px;">MISE 12.26 — TRÉNINK</div>
+  </footer>
+</div>
+</div>
+
+<div class="page">
+<div class="border-wrap">
+  <header>
+    <div class="header-top">
+      <img src="11.png" class="logo-img" alt="ARMY GYM">
+      <div class="brand-title">
+        <h1>ARMY GYM</h1>
+        <div class="sub-title">MISE 12.26 — CARDIO &amp; ODMĚNA</div>
+        <div class="page-label">STRÁNKA 3 / 3 — CARDIO</div>
+      </div>
+      <div class="header-fields">
+        <div class="field-row">
+          <div class="field-item" style="flex:0 0 auto;"><span class="field-label">RECRUIT:</span><div class="field-line" style="min-width:70px;"></div></div>
+          <div class="field-item"><span class="field-label">MĚSÍC:</span><div class="field-line"></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="rank-bar">
+    <span>CHŮZE &#9632; KOLO / BĚH &#9632; VLASTNÍ CARDIO</span>
+    <span>&#9650; MIN. 150 MIN / TÝDEN — ODŠKRTNI KAŽDÝ DEN</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28px">TÝD</th>
+          <th style="width:56px">CARDIO</th>
+          <th>PO</th><th>ÚT</th><th>ST</th><th>ČT</th><th>PÁ</th><th>SO</th><th>NE</th>
+        </tr>
+      </thead>
+      <tbody id="cardio-body"></tbody>
+    </table>
+  </div>
+
+  <div class="reward-section">
+    <div class="reward-title">&#9733; ODMĚNA ZA SPLNĚNÝ DEN / TÝDEN</div>
+    <table style="border:1.5px solid var(--gold) !important; flex:none;">
+      <thead>
+        <tr>
+          <th style="width:28px; background:var(--gold) !important; color:var(--green-main) !important;">TÝD</th>
+          <th style="width:56px; background:var(--gold) !important; color:var(--green-main) !important;">ODMĚNA</th>
+          <th style="background:var(--gold) !important; color:var(--green-main) !important;">PO</th>
+          <th style="background:var(--gold) !important; color:var(--green-main) !important;">ÚT</th>
+          <th style="background:var(--gold) !important; color:var(--green-main) !important;">ST</th>
+          <th style="background:var(--gold) !important; color:var(--green-main) !important;">ČT</th>
+          <th style="background:var(--gold) !important; color:var(--green-main) !important;">PÁ</th>
+          <th style="background:var(--gold) !important; color:var(--green-main) !important;">SO</th>
+          <th style="background:var(--gold) !important; color:var(--green-main) !important;">NE</th>
+        </tr>
+      </thead>
+      <tbody id="reward-body"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div class="month-field"><span>MĚSÍC:</span><div class="month-line"></div></div>
+    <div class="foot-brand">ARMY GYM</div>
+    <div style="font-size:7px;">MISE 12.26 — CARDIO &amp; ODMĚNA</div>
+  </footer>
+</div>
+</div>
+
+<button class="no-print" onclick="window.print()">VYTISKNOUT MISE 12.26 (3× A4)</button>
+
+<script>
+const days = 7;
+
+function makeCheck(borderColor) {
+  const s = borderColor ? ` style="border-color:${borderColor};"` : '';
+  return `<td class="check-cell"><div class="check"${s}></div></td>`;
+}
+
+function makeRow(weekNum, rowSpan, rowClass, label, isFirst, isLast) {
+  let html = `<tr class="${rowClass}${isLast ? ' week-sep' : ''}">`;
+  if (isFirst) html += `<td rowspan="${rowSpan}" class="week-cell">${weekNum}</td>`;
+  html += `<td class="act-cell">${label}</td>`;
+  for (let d = 0; d < days; d++) html += makeCheck();
+  html += `</tr>`;
+  return html;
+}
+
+// JÍDLO — 5 řádků na týden
+const foodRows = [
+  ['row-snidane','SNÍDANĚ'],
+  ['row-protein','PROTEIN'],
+  ['row-obed',   'OBĚD'],
+  ['row-protein','PROTEIN'],
+  ['row-vecere', 'VEČEŘE'],
+];
+const foodBody = document.getElementById('food-body');
+for (let w = 1; w <= 4; w++) {
+  foodRows.forEach(([cls, lbl], i) => {
+    foodBody.innerHTML += makeRow(w, foodRows.length, cls, lbl, i === 0, i === foodRows.length - 1);
+  });
+}
+
+// TRÉNINK — 4 řádky na týden (A B A B)
+const trainRows = [
+  ['row-trenak','TRÉNINK A'],
+  ['row-trenbk','TRÉNINK B'],
+  ['row-trenak','TRÉNINK A'],
+  ['row-trenbk','TRÉNINK B'],
+];
+const trainBody = document.getElementById('train-body');
+for (let w = 1; w <= 4; w++) {
+  trainRows.forEach(([cls, lbl], i) => {
+    trainBody.innerHTML += makeRow(w, trainRows.length, cls, lbl, i === 0, i === trainRows.length - 1);
+  });
+}
+
+// CARDIO — 4 řádky na týden
+const cardioRows = [
+  ['row-chuze', 'CHŮZE'],
+  ['row-kolo',  'KOLO / BĚH'],
+  ['row-custom','· · · · · · ·'],
+  ['row-custom','· · · · · · ·'],
+];
+const cardioBody = document.getElementById('cardio-body');
+for (let w = 1; w <= 4; w++) {
+  cardioRows.forEach(([cls, lbl], i) => {
+    cardioBody.innerHTML += makeRow(w, cardioRows.length, cls, lbl, i === 0, i === cardioRows.length - 1);
+  });
+}
+
+// ODMĚNA — 2 řádky na týden (pro každý den)
+const rewardRows = [
+  ['row-custom','· · · · · · ·'],
+  ['row-custom','· · · · · · ·'],
+];
+const rewardBody = document.getElementById('reward-body');
+for (let w = 1; w <= 4; w++) {
+  rewardRows.forEach(([cls, lbl], i) => {
+    let html = `<tr class="${cls}${i === rewardRows.length - 1 ? ' week-sep' : ''}" style="background:#FFF8E8 !important;">`;
+    if (i === 0) html += `<td rowspan="${rewardRows.length}" class="week-cell" style="background:var(--gold) !important; color:var(--green-main) !important; border-right: 2px solid var(--green-main) !important;">${w}</td>`;
+    html += `<td class="act-cell" style="color:var(--gold) !important; border-right:2px solid var(--gold) !important;">${lbl}</td>`;
+    for (let d = 0; d < days; d++) html += makeCheck('var(--gold)');
+    html += `</tr>`;
+    rewardBody.innerHTML += html;
+  });
+}
+</script>
+</body>
+</html>
